@@ -7,7 +7,7 @@ const microsoftLogin=require('./app/lunar/microsoft-login.json')
 const { createRuntimePrefs, DEFAULT_JAVA_PROVIDER } = require('./app/lunar/runtime-prefs.cjs')
 const { createJavaChoice } = require('./app/lunar/runtime-choice.cjs')
 const path = require('node:path')
-const { pathToFileURL } = require('node:url')
+const { fileURLToPath } = require('node:url')
 const { readState, toggleMod, ensureLunarInstance, identifyLunarInstance } = require('./app/lunar/instance.cjs')
 const { gameSettings, saveGameSettings, applyPerformanceOptions, openFolder, runtimeInfo } = require('./app/lunar/game-options.cjs')
 const { createPerformanceProfile } = require('./app/lunar/performance-profile.cjs')
@@ -78,11 +78,21 @@ function state() { return selectedPath ? readState(selectedPath) : Promise.resol
 
 // These calls do not start a session or write the profile. They remain available while restarting.
 const readOnlyCalls=new Set(['pack-news','performance','account','game-options','runtime','game-status','state','pack','window'])
+// The launcher page is a local file. Compare file paths, not URL text: on Windows the drive
+// letter can come as "c:" (e.g. from the VS Code terminal) while Chromium reports "C:".
+function isLauncherPage(url) {
+    try {
+        const u = new URL(url)
+        if (u.protocol !== 'file:' || u.search || u.hash) return false
+        const a = path.resolve(fileURLToPath(u)), b = path.resolve(page)
+        return process.platform === 'win32' ? a.toLowerCase() === b.toLowerCase() : a === b
+    } catch { return false }
+}
 function handle(name, action, serial = true) {
     ipcMain.handle('lunar:' + name, (event, ...args) => {
-        if (!mainWindow || event.sender !== mainWindow.webContents ||
-            event.senderFrame !== mainWindow.webContents.mainFrame ||
-            event.senderFrame.url !== pathToFileURL(page).href) throw new Error('Origem não autorizada.')
+        const frame = event.senderFrame
+        if (!mainWindow || event.sender !== mainWindow.webContents || !frame ||
+            frame !== mainWindow.webContents.mainFrame || !isLauncherPage(frame.url)) throw new Error('Origem não autorizada.')
         const invoke=()=>{
             if (!serial) return action(...args)
             const next=pending.then(()=>action(...args))

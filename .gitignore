@@ -5,3 +5,5 @@
 /logs/
 /dist/
 .env
+Evermon-Hospedagem-*/
+*.zip

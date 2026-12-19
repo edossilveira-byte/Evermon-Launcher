@@ -3,5 +3,6 @@
   "packId": "evermon",
   "minecraft": "1.21.1",
   "loader": "neoforge",
-  "neoforge": "latest"
+  "neoforge": "latest",
+  "largeFilesBase": "https://github.com/edossilveira-byte/Evermon-mods/releases/download/arquivos-grandes/"
 }

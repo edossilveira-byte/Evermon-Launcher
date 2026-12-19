@@ -11,6 +11,11 @@ const maxIndex = 4 * 1024 ** 2
 const versionOK = v => typeof v === 'string' && /^\d+(\.\d+){0,3}$/.test(v) && v.length <= 32
 const order = (a,b) => a < b ? -1 : a > b ? 1 : 0
 const indexBase = 'https://pack.exemplo.com/canal.json'
+// GitHub recusa arquivos acima de 100 MB num repositório. Esses vão para um release.
+const GAME = require('../app/lunar/evermon.json')
+const largeLimit = 95 * 1024 ** 2
+const largeBase = typeof GAME.largeFilesBase === 'string' && /^https:\/\/[^/]+\/.+\/$/.test(GAME.largeFilesBase) ? GAME.largeFilesBase : null
+const releaseDir = 'para-o-release'
 
 async function readPreviousPolicy(out, previousIndex) {
     const filename = previousIndex ? path.resolve(previousIndex) : path.join(path.dirname(out),'canal.json')
@@ -37,7 +42,7 @@ async function preparePublication(input, version, dest, previousIndex) {
         // Never mix a new index with data left over from a previous run.
         try { await fs.mkdir(out) }
         catch(e) { if(e.code==='EEXIST') throw Error('A pasta de saída já existe. Escolha uma pasta nova.'); throw e }
-        const owned = new Set(), objects = new Set(), files = []
+        const owned = new Set(), objects = new Set(), files = [], large = []
         try {
             for (const e of entries) {
                 const key = e.fileName, partial = path.join(out, randomUUID()+'.part')
@@ -46,7 +51,11 @@ async function preparePublication(input, version, dest, previousIndex) {
                 if (/^(config|defaultconfigs)\//.test(key) && !/\.png$/i.test(key)) {
                     publicationZip.validateConfigContent(await fs.readFile(partial),key)
                 }
-                const url = digest+'.bin', final = path.join(out,url)
+                const big = largeBase && e.uncompressedSize > largeLimit
+                if (big) await fs.mkdir(path.join(out,releaseDir),{recursive:true})
+                const url = big ? largeBase+digest+'.bin' : digest+'.bin'
+                const final = big ? path.join(out,releaseDir,digest+'.bin') : path.join(out,url)
+                if (big && !large.some(x=>x.digest===digest)) large.push({digest,path:key,size:e.uncompressedSize})
                 if (objects.has(url)) await fs.unlink(partial)
                 else {
                     // COPYFILE_EXCL: do not overwrite a file added externally while generating.
@@ -75,7 +84,7 @@ async function preparePublication(input, version, dest, previousIndex) {
             owned.add(index)
             try { await fd.writeFile(text,'utf8') } finally { await fd.close() }
             return {out,index,files:files.length,objects:objects.size,optionalMods:files.filter(f=>f.optional).length,skipped:info.skipped||0,
-                bytes:files.reduce((n,f)=>n+f.size,0),manifestSHA256:createHash('sha256').update(text).digest('hex')}
+                large,bytes:files.reduce((n,f)=>n+f.size,0),manifestSHA256:createHash('sha256').update(text).digest('hex')}
         } catch (error) {
             for (const file of owned) await fs.unlink(file).catch(()=>{})
             await fs.rmdir(out).catch(()=>{}) // Only removes an empty directory created above.
@@ -106,7 +115,13 @@ async function main() {
     console.log(r.files+' arquivos do pack; '+r.objects+' objetos .bin únicos; '+r.bytes+' bytes. Itens excluídos pela política do pack: '+r.skipped+'.')
     console.log(r.optionalMods+' mods opcionais em canal.json. Revise também os mods novos ou renomeados antes de publicar.')
     if(r.skipped) console.log('Revise os caminhos em canal.json antes de publicar; configurações não aceitas foram omitidas.')
-    console.log('Envie primeiro os .bin, depois canal.json, todos na mesma pasta HTTPS. Nada foi enviado à internet.')
+    if(r.large.length){
+        console.log('')
+        console.log(r.large.length+' arquivo(s) passam de 95 MB e ficaram na pasta "'+releaseDir+'". NÃO envie essa pasta para o repositório.')
+        console.log('Anexe estes .bin ao release "'+GAME.largeFilesBase.split('/').slice(-2,-1)[0]+'" do GitHub:')
+        for(const f of r.large)console.log('  '+f.digest+'.bin  ('+f.path+', '+Math.round(f.size/1048576)+' MB)')
+    }
+    console.log('Envie primeiro os .bin, depois canal.json. Nada foi enviado à internet.')
 }
 if(require.main===module) main().catch(e=>{console.error(e.message);process.exitCode=1})
 module.exports = {preparePublication}
