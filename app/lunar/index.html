@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://cdn.discordapp.com; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Evermon Launcher</title>
+  <link href="style.css" rel="stylesheet"><link href="evermon.css" rel="stylesheet"><link rel="icon" href="assets/evermon-mark.svg"><script src="panoramas.js" defer></script><script src="ram-input.js" defer></script><script src="renderer.js" defer></script><script src="news-view.js" defer></script><script src="installed-view.js" defer></script>
+</head>
+<body data-entry-pending>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="ico-moon" viewBox="0 0 24 24"><path d="M19.7 14.3A8.2 8.2 0 0 1 9.5 4.2a8.3 8.3 0 1 0 10.2 10.1Z"/><path d="M17.8 2.8v4m-2-2h4"/></symbol>
+    <symbol id="ico-box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Z"/><path d="m3 7 9 5 9-5m-9 5v10m-5-18 10 6"/></symbol>
+    <symbol id="ico-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2.2 2H19a2 2 0 0 1 2 2v1H3V7Zm0 3h18l-1.2 8a2 2 0 0 1-2 1.6H5.6A2 2 0 0 1 3.7 18L3 10Z"/></symbol>
+    <symbol id="ico-navigate" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="ico-launch" viewBox="0 0 24 24"><path d="m6 18 12-12m-8 0h8v8"/></symbol>
+    <symbol id="ico-play" viewBox="0 0 24 24"><path d="M7 4.7c0-.8.8-1.2 1.4-.8l12 7.3c.6.3.6 1.3 0 1.6l-12 7.3c-.6.4-1.4 0-1.4-.8Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="ico-search" viewBox="0 0 24 24"><circle cx="10.4" cy="10.4" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+    <symbol id="ico-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="ico-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><ellipse cx="12" cy="12" rx="12" ry="3.8" transform="rotate(-33 12 12)"/></symbol>
+    <symbol id="ico-dash" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="ico-max" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1"/></symbol>
+    <symbol id="ico-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="ico-reload" viewBox="0 0 24 24"><path d="M20 10a8.2 8.2 0 1 0-.8 6m.8-12v6h-6"/></symbol>
+    <symbol id="ico-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="ico-gear" viewBox="0 0 24 24"><path d="M9 3h6l.7 2.2 2.1 1.2 2.3-.4 2 3.7-1.6 1.8v2.4l1.3 1.7-2.2 3.6-2.3-.4-2 1.1-.8 2.1H9.4l-.7-2.1-2-1.2-2.4.3-2-3.7 1.5-1.7v-2.3L2.4 9.5l2.1-3.6 2.2.4 2-1.2z"/><circle cx="12" cy="12.5" r="3.2"/></symbol>
+    <symbol id="ico-user" viewBox="0 0 24 24"><path d="M8 3h8v8H8zM5 15h14v6H5z"/></symbol>
+    <symbol id="ico-mountain" viewBox="0 0 24 24"><path d="m2 20 7-13 5 8 3-5 5 10H2Z"/><path d="m6 13 3 1 2-2"/><circle cx="16.5" cy="5" r="1.5"/></symbol>
+    <symbol id="ico-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9z"/><path d="M10 21h4"/></symbol>
+    <symbol id="ico-speaker" viewBox="0 0 24 24"><path d="M3 9h4l7-5v16l-7-5H3z"/><path d="M17 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/></symbol>
+    <symbol id="ico-megaphone" viewBox="0 0 24 24"><path d="M3 10v4a2 2 0 0 0 2 2h3l2.1 4.5h3l-2.6-5.8L19 19V5L9 9H5a2 2 0 0 0-2 1Z"/><path d="M21 9a5 5 0 0 1 0 6"/></symbol>
+    <symbol id="ico-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1"/></symbol>
+    <symbol id="ico-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="ico-forum" viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4V4Z"/><path d="M8 9h8m-8 4h5"/></symbol>
+    <symbol id="ico-friends" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2H3Zm14-15a3 3 0 0 1 0 6m1 4a5 5 0 0 1 3 5"/></symbol>
+    <symbol id="ico-message" viewBox="0 0 24 24"><path d="M4 4h16v14H9l-5 3V4Z"/><path d="M8 9h8m-8 4h6"/></symbol>
+    <symbol id="ico-up" viewBox="0 0 24 24"><path d="m4 16 8-8 8 8"/></symbol>
+  </svg>
+  <main id="home" aria-label="Menu principal" inert>
+    <div class="scene" aria-hidden="true"><div id="panorama-surface"></div></div>
+    <div class="native-bar"><div class="window-brand"><img src="assets/evermon-mark.svg" alt="">Evermon</div><span class="launcher-ready-bar" data-launcher-ready role="status" hidden></span><div class="window-controls">
+      <button data-window="minimize" aria-label="Minimizar"><svg class="ico"><use href="#ico-dash"/></svg></button>
+      <button data-window="maximize" aria-label="Maximizar ou restaurar"><svg class="ico"><use href="#ico-max"/></svg></button>
+      <button data-window="close" aria-label="Fechar"><svg class="ico"><use href="#ico-close"/></svg></button>
+    </div></div>
+    <div class="launcher-header-actions">
+    <nav class="top-quick-actions" aria-label="Novidades">
+      <button class="quick-action" type="button" id="nav-changelogs" data-panel="changelogs" title="Histórico de atualizações do modpack" aria-label="Abrir changelog"><svg class="ico"><use href="#ico-list"/></svg><b id="changelogs-badge" aria-hidden="true"></b></button>
+    </nav>
+    <button id="player-hud" data-panel="account"><span class="avatar-pixel" aria-hidden="true"></span><span><small>JOGADOR</small><strong id="hud-name">Sem sessão</strong></span><svg class="ico" aria-hidden="true"><use href="#ico-navigate"/></svg></button>
+    </div>
+    <h1 class="game-title game-title-brand"><img class="brand-hero-logo" src="assets/evermon-logo.svg" alt="Evermon"><span class="title-sub">Cobblemon SMP entre amigos</span></h1>
+
+    <div id="launcher-menu-backdrop" hidden aria-hidden="true"></div>
+    <div class="launcher-menu-anchor">
+      <button type="button" id="menu-toggle" class="launcher-menu-toggle" aria-expanded="false" aria-controls="launcher-menu" aria-label="Abrir menu do launcher" title="Abrir menu"><svg class="ico" aria-hidden="true"><use href="#ico-menu"/></svg><span class="sr-only">Menu</span></button>
+      <section id="launcher-menu" class="game-options" hidden aria-label="Menu lateral do Evermon">
+        <div class="season-line"><i></i>EVERMON • LAUNCHER</div><h2>Explorar</h2>
+        <div class="option-grid">
+          <button class="game-option" data-panel="account" id="nav-account"><svg class="ico"><use href="#ico-user"/></svg><span>Conta</span><b aria-hidden="true">›</b></button>
+          <button class="game-option" id="nav-mods" data-panel="mods"><svg class="ico"><use href="#ico-box"/></svg><span>Mods</span><b aria-hidden="true">›</b></button>
+          <button class="game-option" id="nav-settings" data-panel="settings"><svg class="ico"><use href="#ico-gear"/></svg><span>Configurações</span><b aria-hidden="true">›</b></button>
+          <button class="game-option" data-panel="scenes" id="nav-scenes"><svg class="ico"><use href="#ico-mountain"/></svg><span>Cenários</span><b aria-hidden="true">›</b></button>
+        </div>
+      </section>
+    </div>
+    <div class="version" id="profile-version" hidden></div>
+    <button class="scene-station" data-panel="scenes"><svg class="ico" aria-hidden="true"><use href="#ico-mountain"/></svg><span id="scene-caption">Cenário</span><b aria-hidden="true">›</b></button>
+    <section class="start-menu" aria-label="Iniciar jogo">
+      <div id="game-status" role="status" aria-live="polite" hidden></div>
+      <button id="pack-indicator" data-panel="mods" hidden><span></span></button>
+      <progress id="launch-progress" aria-label="Preparação do modpack" max="100" hidden></progress>
+      <button type="button" class="profile-name" id="profile-button" data-panel="settings"><span id="profile-name">Verificando instância…</span><svg class="ico"><use href="#ico-up"/></svg></button>
+      <button type="button" class="quiet-btn pack-shortcut" id="home-install-pack" data-manage-pack disabled><svg class="ico" aria-hidden="true"><use href="#ico-box"/></svg><span>Baixar modpack</span></button>
+      <button id="play" class="play" disabled><svg class="ico"><use href="#ico-play"/></svg><span>Jogar</span></button>
+    </section>
+  </main>
+  <dialog id="drawer" aria-labelledby="panel-title">
+    <div class="drawer-sheet">
+      <header><div><div class="panel-game">Evermon <i>/</i> Launcher</div><h2 id="panel-title">Mods</h2></div><button class="close-btn" id="panel-close" aria-label="Fechar painel" title="Fechar (Esc)"><svg class="ico"><use href="#ico-close"/></svg></button></header>
+      <div class="drawer-scroll" id="drawer-scroll">
+        <section id="mods" hidden>
+          <div class="section-top"><p class="section-heading" id="mod-overview">Mods da instância</p><button class="quiet-btn" id="refresh"><svg class="ico"><use href="#ico-reload"/></svg>Reler lista</button></div>
+          <button type="button" class="small-primary" id="mods-install-pack" data-manage-pack disabled><svg class="ico" aria-hidden="true"><use href="#ico-box"/></svg><span>Baixar modpack</span></button>
+          <button type="button" id="cancel-pack" class="quiet-btn" hidden>Cancelar download</button>
+          <p id="library-pack-state" class="hint" role="status" hidden></p><progress id="library-pack-progress" aria-label="Progresso do modpack na biblioteca" max="100" hidden></progress>
+          <p class="hint" id="mod-subtitle"></p>
+          <details id="duplicates" class="duplicates" hidden><summary>Possíveis versões duplicadas <span id="duplicate-count"></span></summary><p>Os nomes destes arquivos ativos são parecidos. Confira com o servidor qual versão ele recomenda antes de jogar. Nenhum arquivo foi removido.</p><ul id="duplicate-files"></ul></details>
+          <div class="toolbar"><label class="search"><svg class="ico"><use href="#ico-search"/></svg><input id="search" type="search" placeholder="Buscar nome ou arquivo…" aria-label="Buscar mods" autocomplete="off"></label><select id="filter" aria-label="Filtrar mods"><option value="all">Todos os mods</option><option value="optional">Opcionais no cliente</option><option value="client">Todos só de cliente</option><option value="enabled">Ativados</option><option value="disabled">Desativados</option><option value="locked">Protegidos</option></select></div>
+          <p id="results" aria-live="polite"></p><div id="mod-list"></div>
+        </section>
+        <section id="account" hidden>
+          <div class="profile-head"><span class="avatar-pixel avatar-large" aria-hidden="true"></span><div><div class="mini-label" id="active-type">CONTA ATIVA</div><h3 id="account-name">Sem sessão</h3></div></div>
+          <p id="account-detail" class="hint"></p>
+          <div class="actions"><button type="button" class="small-primary" id="add-account">Adicionar conta</button><button id="account-sign-out" class="quiet-btn" hidden>Sair da conta ativa</button></div>
+          <section class="setting group-line" id="account-picker" hidden aria-label="Adicionar conta">
+            <h3>Adicionar conta</h3><div class="actions"><button type="button" id="account-sign-in" class="quiet-btn">Conta Microsoft</button><button type="button" id="choose-local" class="quiet-btn">Conta offline</button><button id="cancel-picker" type="button" class="quiet-btn">Voltar</button></div>
+            <div id="picker-remember-slot"></div>
+          </section>
+          <form class="setting group-line" id="local-form" method="post" autocomplete="off" hidden>
+            <h3 id="local-form-title">Jogar offline</h3>
+            <label class="field-label" for="local-name">Nickname do Minecraft</label>
+            <input id="local-name" class="url" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="name-rule name-status" required>
+            <p id="name-rule" class="source-hint">Use de 3 a 16 letras de A a Z, números ou sublinhado (_). Não use espaços nem acentos.</p><p id="name-status" class="hint" role="status"></p>
+            <p class="hint" id="local-form-hint">A conta offline usa só o nickname e funciona no servidor Evermon se ele estiver com online-mode desligado. O nick fica salvo neste computador.</p>
+            <div class="actions"><button type="submit" id="local-submit" class="small-primary" disabled>Entrar offline</button><button type="button" id="cancel-local" class="quiet-btn">Cancelar</button></div>
+          </form>
+          <section class="setting group-line" aria-labelledby="accounts-title">
+            <h3 id="accounts-title">Contas recentes neste computador</h3><div id="account-list"></div><p id="account-empty" class="hint">Nenhuma conta recente.</p>
+          </section>
+        </section>
+        <section id="scenes" hidden><p class="hint">Escolha a paisagem do menu principal.</p><div id="gallery-host"></div><label class="cycle-label"><input type="checkbox" id="scene-cycle"> Alternar os cenários a cada minuto</label></section>
+        <section id="changelogs" hidden>
+          <h3 class="section-heading">Histórico de atualizações</h3>
+          <p class="hint">Arquivos adicionados, removidos e atualizados depois de cada atualização concluída do modpack.</p>
+          <div id="changelogs-list" class="news-feed" aria-live="polite"></div>
+        </section>
+        <section id="settings" hidden>
+          <nav class="settings-tabs" aria-label="Categorias das configurações"><button type="button" id="settings-game" data-setting-tab="game" aria-pressed="true">Jogo</button><button type="button" id="settings-appearance" data-setting-tab="appearance" aria-pressed="false">Aparência</button></nav>
+          <div data-setting-page="game">
+            <div class="setting"><h3>Preferências do Minecraft</h3><p class="hint" id="game-detail">Selecione uma instância para carregar as preferências.</p>
+              <fieldset id="game-fields" disabled>
+                <label class="game-field"><span>Tela cheia</span><input type="checkbox" id="game-fullscreen"></label>
+                <label class="game-field" for="game-distance"><span>Distância de renderização</span><output id="distance-value" for="game-distance">—</output></label><input type="range" min="2" max="32" step="1" id="game-distance">
+                <label class="game-field" for="game-volume"><span>Volume geral</span><output id="volume-value" for="game-volume">—</output></label><input type="range" min="0" max="100" step="1" id="game-volume">
+                <button type="button" id="save-game" class="small-primary">Salvar preferências</button>
+              </fieldset></div>
+            <div class="setting"><h3>Pastas do perfil</h3><p class="hint">Abrir no explorador de arquivos.</p><div class="folder-grid"><button class="quiet-btn" data-folder="instance"><svg class="ico" aria-hidden="true"><use href="#ico-folder"/></svg>Instância</button><button class="quiet-btn" data-folder="mods"><svg class="ico" aria-hidden="true"><use href="#ico-folder"/></svg>Mods</button><button class="quiet-btn" data-folder="screenshots"><svg class="ico" aria-hidden="true"><use href="#ico-folder"/></svg>Capturas</button><button class="quiet-btn" data-folder="logs"><svg class="ico" aria-hidden="true"><use href="#ico-folder"/></svg>Logs</button></div></div>
+            <div class="setting">
+              <h3>Otimização automática</h3>
+              <p class="hint">O launcher detecta seu hardware e sugere um perfil. Você pode escolher outro manualmente. O perfil será aplicado uma vez antes de iniciar o jogo, sem reverter ajustes feitos depois dentro do Minecraft.</p>
+              <label class="field-label" for="performance-profile">Perfil de desempenho</label>
+              <select class="url" id="performance-profile" disabled>
+                <option value="auto">Automático (recomendado)</option>
+                <option value="economy">Econômico</option>
+                <option value="balanced">Equilibrado</option>
+                <option value="high">Alto desempenho</option>
+              </select>
+              <p class="source-hint" id="performance-detail" role="status" aria-live="polite">Detectando hardware…</p>
+              <button class="quiet-btn" type="button" id="save-performance" disabled>Salvar perfil</button>
+            </div>
+            <div class="setting"><h3>Memória e Java</h3>
+              <p class="hint">A memória reservada e a versão do Java são usadas na próxima abertura do Minecraft.</p>
+              <div class="runtime-field"><label for="ram-mib">RAM para o jogo <small>(MiB)</small></label><input id="ram-mib" type="number" min="2000" max="32768" step="1" inputmode="numeric" aria-describedby="ram-hint" disabled><button class="quiet-btn" id="save-runtime" disabled>Salvar RAM</button></div>
+              <p class="source-hint" id="ram-hint"></p>
+              <label class="field-label" for="java-provider">Distribuição do Java</label>
+              <select class="url" id="java-provider" aria-describedby="java-provider-help" disabled>
+                <option value="temurin21">Eclipse Temurin 21 (padrão)</option>
+                <option value="graalvm21">GraalVM 21 (opcional)</option>
+                <option value="manual" id="java-provider-manual" hidden disabled>Executável escolhido manualmente</option>
+              </select>
+              <p class="source-hint" id="java-provider-help">O Minecraft 1.21.1 usa Java 21. O padrão é o Temurin 21. O GraalVM 21 é opcional; na primeira vez, o launcher baixa cerca de 260 MiB da BellSoft. A troca não muda o limite de RAM nem o Java do Windows.</p>
+              <p class="source-hint" id="java-download-status" role="status" aria-live="polite"></p>
+              <p class="instance-path" id="java-path">Verificando…</p><div class="actions"><button class="quiet-btn" id="choose-java" disabled>Escolher executável</button><button class="quiet-btn" id="reset-java" disabled>Restaurar Java padrão</button></div>
+            </div><div class="setting"><h3>Sistema</h3><p class="hint" id="runtime-info">Informações indisponíveis.</p><div class="actions"><button class="quiet-btn" id="copy-diagnostics">Copiar diagnóstico</button></div></div>
+          <div class="setting"><h3>Perfil gerenciado</h3><p class="hint">O launcher instala o modpack na própria pasta de jogo. Para trocar de pasta, selecione outro perfil gerenciado do Evermon.</p>
+            <p class="instance-path" id="instance-path">Nenhuma pasta selecionada.</p><button data-choose id="profile-path" class="quiet-btn"><svg class="ico"><use href="#ico-folder"/></svg>Escolher pasta</button>
+          </div>
+            <section id="installed-launches"></section>
+          </div>
+          <div data-setting-page="appearance" hidden>
+            <div class="setting"><h3>Cenário do menu</h3><p class="hint">Escolha uma paisagem e ajuste a rotação entre os cenários.</p><button class="quiet-btn" data-panel="scenes"><svg class="ico" aria-hidden="true"><use href="#ico-mountain"/></svg>Abrir cenários</button></div>
+          <div class="setting motion-setting"><div><h3>Animações</h3><p class="hint">Movimento do cenário e transições do menu.</p></div><label class="switch"><input id="animations" type="checkbox" checked aria-label="Animações do launcher"><span class="track"></span></label></div>
+          </div>
+        </section>
+      </div>
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden><span id="notice-text"></span><button id="dismiss" aria-label="Fechar mensagem"><svg class="ico"><use href="#ico-close"/></svg></button></div>
+    </div>
+  </dialog>
+  <dialog id="welcome" aria-labelledby="welcome-title">
+    <div class="welcome-banner"><div class="welcome-wordmark"><img class="welcome-brand-logo" src="assets/evermon-logo.svg" alt="Evermon"></div><button type="button" class="close-btn access-close" data-window="close" aria-label="Fechar launcher" title="Fechar launcher"><svg class="ico" aria-hidden="true"><use href="#ico-close"/></svg></button></div>
+    <div class="welcome-content"><h2 id="welcome-title" tabindex="-1" autofocus>Verificando sessão…</h2>
+      <p id="welcome-description" hidden></p>
+      <button id="welcome-sign-in" class="welcome-primary" disabled><svg class="ico" aria-hidden="true"><use href="#ico-user"/></svg><span>Verificando conta…</span></button>
+      <button id="welcome-cancel" class="welcome-secondary" hidden>Cancelar entrada com Microsoft</button>
+      <button id="welcome-local" class="welcome-secondary" disabled>Jogar offline com nickname <svg class="ico"><use href="#ico-navigate"/></svg></button>
+      <button type="button" id="browse-pack" class="welcome-secondary">Ver o modpack sem entrar <svg class="ico" aria-hidden="true"><use href="#ico-navigate"/></svg></button>
+      <div id="welcome-remember-slot"><div id="remember-control" hidden><label class="cycle-label remember-choice"><input type="checkbox" id="remember-me" autocomplete="off" aria-describedby="remember-help" disabled> Lembrar de mim neste computador</label><small id="remember-help" hidden>O armazenamento seguro não está disponível. Você ainda pode entrar.</small></div></div>
+      <p class="source-hint" data-launcher-ready role="status" hidden></p>
+      <p class="welcome-status" id="welcome-status" role="status"></p>
+    </div>
+  </dialog>
+</body>
+</html>

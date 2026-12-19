@@ -1,0 +1,26 @@
+name: Evermon Launcher · Windows
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+concurrency:
+  group: evermon-windows-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+        timeout-minutes: 7
+      - run: npm run dist:win
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Evermon-Launcher-Windows
+          path: dist/Evermon-Launcher-*-Windows.exe
+          if-no-files-found: error

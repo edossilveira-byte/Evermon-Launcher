@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="mbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14325f"/><stop offset="1" stop-color="#070f22"/></linearGradient>
+<radialGradient id="mglow" cx=".42" cy=".38" r=".6"><stop offset="0" stop-color="#3fb8ff" stop-opacity=".45"/><stop offset="1" stop-color="#3fb8ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="mmoon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9fbff"/><stop offset=".55" stop-color="#7fe3ff"/><stop offset="1" stop-color="#2a8fe0"/></linearGradient></defs><g transform="translate(0 0) scale(1.0)"><rect x="16" y="16" width="480" height="480" rx="116" fill="url(#mbg)"/>
+<rect x="17.5" y="17.5" width="477" height="477" rx="114.5" fill="none" stroke="#7fe3ff" stroke-opacity=".28" stroke-width="3"/>
+<circle cx="256" cy="256" r="196" fill="url(#mglow)"/><ellipse cx="256" cy="262" rx="206" ry="62" fill="none" stroke="#5fd4ff" stroke-opacity=".55" stroke-width="10" transform="rotate(-24 256 262)"/>
+<path fill-rule="evenodd" fill="url(#mmoon)" d="M256 92a164 164 0 1 0 0 328a164 164 0 1 0 0-328ZM300 70a150 150 0 1 1 0 300a150 150 0 1 1 0-300Z"/>
+<path d="M302 140 L317 199 L376 214 L317 229 L302 288 L287 229 L228 214 L287 199Z" fill="#ffffff"/>
+<path d="M372 292 L378 316 L402 322 L378 328 L372 352 L366 328 L342 322 L366 316Z" fill="#bff2ff"/>
+<circle cx="214" cy="150" r="7" fill="#bff2ff"/></g></svg>

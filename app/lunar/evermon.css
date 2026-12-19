@@ -1,0 +1,379 @@
+/* Evermon Launcher • tema Noite azul */
+:root{--ink:#f0f6ff;--muted:#b5c0d1;--gold:#cee2ff;--map-gold:#9ec2f9;--map-edge:#778eb0;--border:#4c5b71;--paper:#18212e;--accent:#a7caff;--ice:#a7daff}
+body{background:#101722;color:var(--ink)}
+#home,.scene{background:#101b2c url("assets/evermon-sky.svg") center center/cover no-repeat}
+#home::after{background:linear-gradient(90deg,#0a1321ba,rgba(13,22,36,.38) 43%,transparent 70%),linear-gradient(to top,#0b121deb,rgba(14,23,37,.30) 19%,transparent 55%)}
+.evermon-panorama{background-size:cover;background-position:center;background-repeat:no-repeat}
+.evermon-panorama::after{content:none}
+@keyframes evermon-drift{from{transform:translateX(-900px)}to{transform:translateX(0)}}
+.evermon-still::after,.motion-off .evermon-panorama::after{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.evermon-panorama::after{animation:none}}
+.native-bar{background:linear-gradient(180deg,#101927a8,transparent);height:38px}
+.window-brand{align-items:center;display:flex;gap:7px;padding-inline:17px;color:#e5efff;font:600 13px/1 Georgia,serif;letter-spacing:.04em}
+.window-brand img{width:18px;height:18px}
+.game-title{width:max-content;max-width:56vw;color:white;text-shadow:0 3px 26px #0d1e37a1;top:clamp(85px,15vh,160px)}
+.title-mark,.welcome-wordmark{display:flex;align-items:center;gap:clamp(11px,1.2vw,20px);font:600 clamp(55px,7.4vw,107px)/1 Georgia,'Times New Roman',serif;letter-spacing:-.067em}
+.game-title .title-mark img{width:clamp(56px,7.4vw,100px);height:auto;filter:drop-shadow(0 5px 11px #132a4d90)}
+.title-sub{display:block;margin-top:11px;padding-left:clamp(68px,8.6vw,120px);font:italic 400 clamp(19px,2.15vw,31px)/1.23 Georgia,serif;letter-spacing:-.025em;color:#cce0ff}
+.game-options h2,.drawer-sheet h2,.welcome-content h2{font-family:Georgia,'Times New Roman',serif;font-weight:500;letter-spacing:-.045em}
+.season-line,.mini-label,#player-hud small{color:#c4dcff}.season-line i{height:1px;width:28px;background:linear-gradient(90deg,#a0d7ff,#c1daff)}
+.game-option,#player-hud,.quiet-btn,.close-btn,.scene-station,.welcome-secondary,.settings-tabs button{border:1px solid #8999b266;background:#17212fdb;color:#ebf3ff;border-radius:7px;box-shadow:0 3px 12px #080e1630}
+.game-option:hover,.game-option:focus-visible,.quiet-btn:hover,.close-btn:hover,#player-hud:hover,.scene-station:hover,.welcome-secondary:hover,.settings-tabs button:hover{background:#29374c;border-color:#a1b5d3;color:#ffffff}
+.game-option .ico,.scene-station .ico,#player-hud>.ico,.small-primary .ico{color:#c5dcff}
+.play,.small-primary,.welcome-primary{background:linear-gradient(105deg,#86e6ff,#39b3f0 95%);color:#041a2e;border:1px solid #b5f0ff;border-radius:7px;box-shadow:inset 0 1px #ffffff7a,0 5px 18px #0d1a2d77}
+.play:hover:not(:disabled),.small-primary:hover:not(:disabled),.welcome-primary:hover:not(:disabled){background:linear-gradient(105deg,#a6eeff,#5cc8f7);border-color:#e3faff;color:#031424}
+.play .ico,.welcome-primary .ico,.small-primary .ico{color:currentColor}.play::before{display:none}
+.start-menu .pack-shortcut,.start-menu .pack-shortcut:hover{border-color:#a0b1cb91;background:#1b2432ed;color:#dfecff}
+#pack-indicator,#game-status{color:#dbe8fc;background:#151d28df;border-color:#9ebcea}
+#launch-progress,#library-pack-progress,input[type=checkbox]{accent-color:#accdff}
+#player-hud{max-width:min(330px,35vw)}.avatar-pixel{border-color:#8fa2bf}
+#drawer{background:linear-gradient(145deg,#1d2838,#141a24 62%);border-left:1px solid #6a7b94}.panel-game{color:#c4d9f8}
+.drawer-sheet header{background:#1d2634}.group-line,.setting,.drawer-sheet header{border-color:#404c5e}
+.scene-tile,.mod-row,.account-row,.duplicates,.search,.toolbar select,.url,.runtime-field input{color:#e7ebf2;border-color:#555f6f;background:#1a2331}
+.scene-tile,.account-row{border-radius:8px}.tile-content small,.source-hint,.rg-hint{color:#b9c3d1}.tile-content .scene-credit{color:#a1acbc}
+.scene-tile[aria-pressed=true],.account-row[data-active=true],.settings-tabs button[aria-pressed=true]{background:#263346;color:#d9e8ff;border-color:#9dbbe8;box-shadow:inset 0 -1px #9ebce8}
+#welcome{border:1px solid #859bbd8a;border-radius:16px;background:#161f2d;box-shadow:0 22px 70px #050b13ad;width:min(415px,calc(100% - 40px))}
+#welcome::backdrop{background:rgba(9,15,23,.43);backdrop-filter:blur(2px)}
+.welcome-banner{overflow:hidden;height:clamp(92px,16vh,132px);display:flex;justify-content:flex-start;padding-left:24px;border-bottom:1px solid #55657e8f;background:linear-gradient(90deg,#141d2be6 4%,#1f2d4165 65%,#171f2c16),url("assets/evermon-sky.svg") 67% 39%/cover no-repeat}
+.welcome-wordmark{gap:8px;font-size:42px;color:#f6faff;text-shadow:0 2px 12px #0d131d9c}.welcome-banner .welcome-wordmark img{width:45px;height:45px;filter:none}
+.welcome-content{padding:22px 24px 23px}.welcome-content h2{margin:2px 0 8px;font-size:29px}.welcome-primary,.welcome-secondary{min-height:41px}.welcome-secondary{font-weight:500}
+#remember-control label,.welcome-status:not(:empty),.game-field output{color:#c7d7ef}
+@media(max-height:640px){.game-title{top:67px}.welcome-content{padding:16px 23px}.welcome-banner{height:85px}.game-options{bottom:98px}}
+@media(max-width:590px){.game-title{top:16vh;max-width:94vw}.title-mark{font-size:50px}.game-title .title-mark img{width:50px}.title-sub{padding-left:61px}}
+
+#welcome-title:focus{outline:none}
+
+.mods-section{margin:16px 0 22px;padding:12px 12px 4px;border:1px solid #8298ba43;border-radius:10px;background:#13192275}.mods-group-title{display:flex;align-items:center;gap:8px;margin:0;color:#d6e6fe;font:600 15px/1.4 system-ui}.mods-group-count{font:600 11px/1.4 system-ui;padding:2px 6px;border-radius:8px;background:#42526b;color:#eaf2ff}.mods-group-help{font-size:12px;line-height:1.55;color:#c3cad5;margin:5px 0 12px}.mods-section .mod-row{border-color:#6171883f}
+
+#launcher-update-progress:not([hidden]){display:block;width:100%;height:6px;margin:7px 0 12px;accent-color:#9dbceb}
+
+/* Evermon updater — centered over the launcher instead of the title bar. */
+#launcher-update-dialog {
+    position:fixed;
+    inset:0;
+    margin:auto;
+    width:min(440px,calc(100vw - 40px));
+    max-width:calc(100vw - 40px);
+    max-height:calc(100vh - 30px);
+    overflow:auto;
+    padding:0;
+    border:1px solid #88a6d288;
+    border-radius:20px;
+    background:linear-gradient(155deg,#212c3d 0%,#171e29 64%,#141c27 100%);
+    color:#eff5ff;
+    box-shadow:0 30px 100px #080e17e8,inset 0 1px #eaf2ff1a;
+    text-align:center;
+}
+#launcher-update-dialog::backdrop {
+    background:#080e18bd;
+    backdrop-filter:blur(9px) saturate(.75);
+}
+.update-center-content {padding:33px 32px 27px;position:relative;isolation:isolate}
+.update-center-mark {
+    position:relative;
+    display:grid;
+    place-items:center;
+    width:92px;height:92px;
+    margin:0 auto 16px;
+    border-radius:50%;
+    background:radial-gradient(circle,#4255718a 0 40%,#2b3a5180 65%,transparent 68%);
+}
+.update-center-mark img {height:48px;width:48px;object-fit:contain;filter:drop-shadow(0 0 18px #b9d5ff82)}
+.update-center-orbit {
+    position:absolute;inset:0;
+    border:2px solid transparent;
+    border-top-color:#d1e3ff;
+    border-right-color:#8acaf7aa;
+    border-radius:50%;
+    animation:evermon-update-spin 2.1s linear infinite;
+}
+.update-center-orbit::before {
+    content:"";position:absolute;right:5px;top:12px;
+    height:7px;width:7px;border-radius:50%;background:#cbe0ff;
+    box-shadow:0 0 13px #b8d4ff;
+}
+.update-center-eyebrow {font:750 10px/1.4 system-ui;letter-spacing:.21em;color:#afc9ef}
+#update-center-title {font:500 30px/1.12 Georgia,serif;letter-spacing:-.045em;margin:11px 0 11px;color:#ffffff}
+#update-center-description {font:400 13px/1.65 system-ui;color:#bfcada;margin:0 auto 27px;max-width:325px}
+.update-center-meter {text-align:left}
+.update-center-meter-head {display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;gap:10px;color:#c8d5e8;font:500 12px system-ui}
+#update-center-percent {color:#e8f1ff;font:700 19px/1 system-ui;font-variant-numeric:tabular-nums}
+.update-center-track {height:12px;position:relative;overflow:hidden;border-radius:30px;background:#374457;border:1px solid #63728855;box-shadow:inset 0 1px 4px #0a142280}
+#update-center-fill {
+    display:block;height:100%;width:0%;
+    border-radius:inherit;
+    background:linear-gradient(90deg,#8fc5eb 0%,#a2c4f7 50%,#c3dbfe 100%);
+    box-shadow:0 0 16px #9cbcec8c;
+    transition:width .3s ease-out;
+    position:relative;
+}
+#update-center-fill::after {
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(100deg,transparent 35%,#ffffff77 55%,transparent 70%);
+    background-size:240% 100%;
+    animation:evermon-update-sheen 2s linear infinite;
+}
+.update-center-track.indeterminate #update-center-fill {animation:evermon-update-indeterminate 1.5s ease-in-out infinite}
+.update-center-bottom {display:flex;align-items:center;justify-content:center;gap:8px;margin-top:20px;color:#a3afc0;font:400 11px/1.55 system-ui}
+.update-center-spark {height:6px;width:6px;flex-shrink:0;background:#a1c5fa;border-radius:50%;box-shadow:0 0 10px #a5c9ff;animation:evermon-update-breathe 1.7s ease-in-out infinite}
+.update-center-background {
+    display:inline-block;margin-top:23px;padding:9px 16px;
+    border:1px solid #72839d88;border-radius:8px;
+    background:#2a3648;color:#dde7f6;font:500 12px/1.3 system-ui;
+    cursor:pointer;
+}
+.update-center-background:hover {background:#38485f;border-color:#99b6e1}
+.update-center-background[hidden] {display:none}
+@keyframes evermon-update-spin {to{transform:rotate(360deg)}}
+@keyframes evermon-update-sheen {to{background-position:-240% 0}}
+@keyframes evermon-update-indeterminate {0%{transform:translateX(-130%)}50%{transform:translateX(110%)}100%{transform:translateX(300%)}}
+@keyframes evermon-update-breathe {50%{opacity:.35;transform:scale(.75)}}
+@media(max-height:560px){.update-center-content{padding:18px 28px}.update-center-mark{width:62px;height:62px;margin-bottom:7px}.update-center-mark img{width:34px;height:34px}#update-center-title{font-size:24px}}
+@media(prefers-reduced-motion:reduce){
+ .update-center-orbit,.update-center-spark,#update-center-fill::after,.update-center-track.indeterminate #update-center-fill{animation:none}
+ #update-center-fill{transition:none}
+}
+
+/* Evermon · compact top navigation and game launcher menu */
+#home .top-quick-actions{position:absolute;z-index:13;top:48px;right:clamp(24px,4vw,55px);display:flex;gap:9px;align-items:center;-webkit-app-region:no-drag}
+.top-quick-actions .quick-action{position:relative;display:grid;place-items:center;width:46px;height:44px;padding:0;background:linear-gradient(145deg,#212c3ced,#141d2af0);border:1px solid #8394ae91;border-radius:11px;color:#e6f0ff;box-shadow:0 10px 30px #00000066,inset 0 1px #ffffff17;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.top-quick-actions .quick-action:hover,.top-quick-actions .quick-action:focus-visible{background:#354357;border-color:#acc4e8;transform:translateY(-2px)}
+.top-quick-actions .quick-action .ico{width:21px;height:21px;stroke:#c4dafb}
+.top-quick-actions .quick-action b{position:absolute;right:-5px;top:-5px;min-width:16px;height:16px;padding:0 3px;border-radius:99px;background:#a4c8ff;color:#161f2d;display:grid;place-items:center;font:800 10px/1 system-ui;box-shadow:0 1px 8px #081221}
+.top-quick-actions .quick-action b:empty,.top-quick-actions .quick-action b[data-empty]{display:none}
+#home #announcement-banner{position:absolute;z-index:12;left:50%;top:46px;transform:translateX(-50%);width:min(625px,53vw);max-width:none;min-width:0;min-height:70px;display:flex;gap:16px;align-items:center;justify-content:flex-start;text-align:left;padding:12px 17px;border:1px solid #556276;border-left:3px solid #a0c0f1;border-radius:12px;background:linear-gradient(110deg,#151a22ed,#171e29f0 67%,#1b2738ee);color:#edf4ff;box-shadow:0 12px 38px #050910bd,inset 0 1px #edf4ff16;backdrop-filter:blur(14px);font-family:system-ui,Segoe UI,sans-serif;cursor:pointer;transition:border-color .15s,background .15s}
+#home #announcement-banner[hidden]{display:none}
+#home #announcement-banner:hover{border-color:#a3b7d5;background:linear-gradient(110deg,#1f2939f4,#1f2b3df6)}
+.announcement-glyph{flex:0 0 42px;width:42px;height:42px;border:1px solid #98b4dd66;border-radius:12px;display:grid;place-items:center;background:#3a4e6c70;box-shadow:inset 0 1px #ffffff20}
+.announcement-glyph .ico{width:22px;height:22px;color:#d1e3ff;stroke:#d1e3ff}
+.announcement-copy{display:block;min-width:0;flex:1}
+.announcement-kicker{display:block;font:750 10px/1.4 system-ui;letter-spacing:.17em;color:#a7c3ed;margin-bottom:5px}
+#home #announcement-banner #announcement-banner-content{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:#f4f8ff;font:500 13px/1.42 system-ui,Segoe UI,sans-serif;letter-spacing:.005em}
+.announcement-expand{opacity:.7;flex-shrink:0;color:#c3dafd}.announcement-expand .ico{height:17px;width:17px}
+.launcher-menu-anchor{position:absolute;z-index:14;left:clamp(24px,4.7vw,78px);bottom:clamp(94px,14vh,146px);width:350px;max-width:calc(100vw - 48px)}
+.launcher-menu-toggle{display:flex;align-items:center;justify-content:center;gap:11px;height:48px;min-width:126px;padding:10px 17px;border:1px solid #92aacf9c;border-radius:10px;background:linear-gradient(145deg,#202c3de8,#171f2cee);color:#e8f1ff;font:700 13px/1 system-ui,Segoe UI,sans-serif;box-shadow:0 10px 35px #00000088,inset 0 1px #ffffff28;cursor:pointer;transition:background .18s,border-color .18s}
+.launcher-menu-toggle:hover,.launcher-menu-toggle[aria-expanded=true]{background:#333f52;border-color:#b1c9ec}
+.launcher-menu-toggle .ico{width:23px;height:23px;stroke:#c7ddff}
+#home #launcher-menu{position:absolute;z-index:3;left:0;bottom:59px;top:auto;width:min(350px,calc(100vw - 48px));max-height:min(64vh,500px);overflow:auto;display:block;padding:19px 19px 21px;margin:0;border:1px solid #63758fa8;border-radius:15px;background:linear-gradient(140deg,#1f2a3afa,#161d28fa);box-shadow:0 18px 58px #03070cc7,inset 0 1px #ffffff20;backdrop-filter:blur(15px)}
+#home #launcher-menu[hidden]{display:none}
+#launcher-menu .season-line{color:#afc9ef;font-size:9px}
+#launcher-menu h2{font:500 27px/1.2 Georgia,serif;color:#eef5ff;margin:9px 0 16px}
+#launcher-menu .option-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#launcher-menu .game-option{min-height:45px;background:#273346ca;border:1px solid #6a7f9e80;border-radius:8px;box-shadow:none;padding:8px 9px;font:550 12px/1.2 system-ui}
+#launcher-menu .game-option:hover{background:#3a4c68;border-color:#acc6ec}
+#launcher-menu .game-option .ico{width:18px;height:18px}
+#launcher-menu .game-option b{margin-left:auto}
+@media(max-width:950px){
+ #home #announcement-banner{width:min(480px,52vw);min-height:64px}
+ .announcement-glyph{flex-basis:34px;width:34px;height:34px}
+ #home .top-quick-actions{right:14px;gap:5px}
+ .top-quick-actions .quick-action{width:37px;height:37px}
+}
+@media(max-width:650px){
+ #home #announcement-banner{top:89px;width:calc(100vw - 32px);max-width:none;min-height:64px}
+ #home .top-quick-actions{top:42px;right:17px}
+ .launcher-menu-anchor{left:17px;bottom:100px;width:280px}
+ #home #launcher-menu{max-height:56vh}
+}
+@media(prefers-reduced-motion:reduce){.top-quick-actions .quick-action,.launcher-menu-toggle{transition:none}}
+
+/* Override the former compact banner's generic span truncation. */
+#home #announcement-banner .announcement-copy{display:block;overflow:visible;-webkit-line-clamp:unset;-webkit-box-orient:initial;min-width:0;flex:1}
+#home #announcement-banner .announcement-glyph{display:grid;overflow:visible;-webkit-line-clamp:unset;-webkit-box-orient:initial}
+#home #announcement-banner .announcement-kicker{display:block;overflow:visible;-webkit-line-clamp:unset;-webkit-box-orient:initial}
+#home #announcement-banner .announcement-expand{display:inline-flex;align-items:center;justify-content:center;overflow:visible;-webkit-line-clamp:unset;-webkit-box-orient:initial}
+
+/* Evermon lily-themed staff notice: title, description, and drifting petals. */
+#home #announcement-banner {
+  min-height:97px;padding:14px 22px 14px 17px;overflow:hidden;
+  border:1px solid #9aaecd74;border-left:3px solid #a5c5f5;
+  background:radial-gradient(ellipse at 82% -27%,#7795c230,transparent 55%),linear-gradient(110deg,#141a24f7,#192536f1 54%,#131b26f6);
+  box-shadow:0 14px 39px #04070cc8,0 0 0 1px #c1daff0a inset;
+}
+#home #announcement-banner .announcement-copy {display:flex;flex-direction:column;align-items:flex-start;gap:4px;position:relative;z-index:2;min-width:0;flex:1}
+#home #announcement-banner .announcement-kicker{font:700 9px/1.3 system-ui;letter-spacing:.19em;color:#b0c3e0;margin:0}
+#home #announcement-banner #announcement-banner-title {
+  display:block;max-width:100%;font:600 clamp(16px,1.65vw,22px)/1.22 Georgia,'Times New Roman',serif;
+  color:#f4f8ff;letter-spacing:-.02em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+}
+#home #announcement-banner #announcement-banner-content {
+  display:-webkit-box;max-width:100%;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+  color:#c4d0e1;font:400 11.5px/1.47 system-ui,'Segoe UI',sans-serif;letter-spacing:0;white-space:normal;
+}
+#home #announcement-banner .announcement-glyph {
+  flex:0 0 46px;width:46px;height:46px;border-radius:14px;
+  background:radial-gradient(circle at 48% 32%,#7e9dcb63,#344661a0 74%);
+  border:1px solid #a6c3ee73;box-shadow:0 0 20px #a4c8ff16,inset 0 1px #ffffff26;
+}
+#home #announcement-banner .announcement-glyph .ico{width:23px;height:23px;color:#d8e8ff}
+#home #announcement-banner .announcement-expand{position:relative;z-index:3}
+#home #announcement-banner .announcement-petals{position:absolute;right:33px;top:0;bottom:0;width:117px;overflow:hidden;pointer-events:none;opacity:.58}
+#home #announcement-banner .announcement-petals i{
+  position:absolute;display:block;width:12px;height:18px;
+  border:1px solid #c9dfff5c;border-radius:100% 0 100% 0;
+  background:linear-gradient(130deg,#a9c5ef55,#d8e8ff19);transform:rotate(26deg);
+  animation:evermon-notice-petal 8s linear infinite;
+}
+#home #announcement-banner .announcement-petals i:nth-child(1){left:18px;top:6px;animation-delay:-2s}
+#home #announcement-banner .announcement-petals i:nth-child(2){left:72px;top:35px;width:9px;height:14px;animation-delay:-5s}
+#home #announcement-banner .announcement-petals i:nth-child(3){left:40px;top:75px;width:8px;height:11px;animation-delay:-7s}
+@keyframes evermon-notice-petal{
+  0%{transform:translateY(-30px) rotate(20deg);opacity:0}
+  20%{opacity:.7}
+  85%{opacity:.48}
+  100%{transform:translateY(118px) translateX(-25px) rotate(160deg);opacity:0}
+}
+@media(max-width:950px){#home #announcement-banner{min-height:81px;padding:11px 14px;gap:10px}#home #announcement-banner .announcement-glyph{flex-basis:38px;width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){#home #announcement-banner .announcement-petals i{animation:none}}
+
+/* Staff-selected announcement accent, distinct from volume controls. */
+#home #announcement-banner{border-left-color:var(--notice-accent,#9ebff1)}
+#home #announcement-banner .announcement-glyph{border-color:var(--notice-accent,#9ebff1)}
+#home #announcement-banner .announcement-glyph .ico{color:var(--notice-accent,#9ebff1);stroke:var(--notice-accent,#9ebff1)}
+#home #announcement-banner .announcement-kicker{color:var(--notice-accent,#9ebff1)}
+#announcements-list .news-card{border-left:3px solid var(--notice-accent,#9ebff1)}
+#announcements-list .news-card-head strong{color:var(--notice-accent,#9ebff1)}
+
+/* The announcement shortcut is the megaphone; the banner retains the Evermon lily. */
+#nav-announcements .announcements-emoji{display:inline-flex;align-items:center;justify-content:center;font:23px/1 "Segoe UI Emoji","Apple Color Emoji",sans-serif;filter:drop-shadow(0 1px 3px #07101caa)}
+#home #announcement-banner .announcement-glyph img{height:26px;width:26px;object-fit:contain;filter:drop-shadow(0 1px 5px var(--notice-accent,#9ebff1))}
+#home #announcement-banner[data-new-notice="true"]{animation:evermon-notice-appear .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes evermon-notice-appear{from{opacity:0;translate:0 -9px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){#home #announcement-banner[data-new-notice="true"]{animation:none}}
+
+
+/* Evermon launcher: slide-out navigation and collision-free header (Dec 2026). */
+#home .launcher-header-actions{
+  position:absolute;z-index:16;top:52px;right:clamp(18px,4.5vw,70px);
+  display:flex;align-items:center;justify-content:flex-end;gap:12px;
+  max-width:calc(100vw - 90px);-webkit-app-region:no-drag;
+}
+#home .launcher-header-actions .top-quick-actions{
+  position:static;inset:auto;display:flex;align-items:center;gap:8px;flex:none;
+}
+#home .launcher-header-actions #player-hud{
+  position:relative;inset:auto;top:auto;right:auto;bottom:auto;left:auto;
+  height:45px;max-width:clamp(130px,14vw,170px);
+  min-width:0;flex:0 1 auto;margin:0;padding:5px 8px;
+}
+#home .launcher-header-actions #player-hud strong{max-width:145px;font-size:12px}
+#home #announcement-banner{
+  left:clamp(175px,18vw,225px);top:50px;transform:none;
+  width:clamp(280px,calc(100vw - 615px),625px);
+}
+#home #launcher-menu-backdrop{
+  position:absolute;z-index:28;inset:38px 0 0;
+  background:rgba(4,10,18,.58);backdrop-filter:blur(3px);
+  opacity:1;cursor:pointer;
+}
+#home #launcher-menu-backdrop[hidden]{display:none}
+#home .launcher-menu-anchor{
+  position:absolute;z-index:30;left:0;top:38px;right:auto;bottom:auto;
+  width:0;height:0;max-width:none;pointer-events:none;
+}
+#home .launcher-menu-toggle{
+  position:absolute;z-index:32;left:18px;top:7px;
+  display:grid;place-items:center;width:43px;height:43px;min-width:0;
+  padding:0;margin:0;border:0;border-radius:7px;background:transparent;
+  color:#f3f8ff;box-shadow:none;pointer-events:auto;
+}
+#home .launcher-menu-toggle:hover,#home .launcher-menu-toggle[aria-expanded="true"]{
+  background:rgba(131,161,206,.18);border:0;
+}
+#home .launcher-menu-toggle .ico{width:27px;height:27px;stroke:#edf4ff}
+#home #launcher-menu{
+  position:absolute;left:0;top:0;bottom:auto;right:auto;margin:0;
+  height:calc(100vh - 38px);max-height:none;max-width:none;
+  width:min(340px,88vw);box-sizing:border-box;
+  overflow-y:auto;overscroll-behavior:contain;
+  padding:65px 22px 28px;border:0;border-right:1px solid #6f829fa8;
+  border-radius:0 14px 14px 0;
+  background:linear-gradient(155deg,#1b2636f8 0%,#131b26fb 70%,#0e1520fd);
+  box-shadow:18px 0 45px #02060b9a;
+  backdrop-filter:blur(22px);
+  transform:translateX(-105%);opacity:0;visibility:hidden;
+  pointer-events:none;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .24s,visibility .3s;
+  display:block;
+}
+#home #launcher-menu.is-open{
+  transform:translateX(0);opacity:1;visibility:visible;pointer-events:auto;
+}
+#home #launcher-menu .option-grid{display:grid;grid-template-columns:1fr;gap:9px}
+#home #launcher-menu .game-option{min-height:49px;padding:11px 13px;font-size:13px;text-align:left}
+#home #launcher-menu h2{margin-top:10px}
+#home #launcher-menu[hidden]{display:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:950px){
+  #home .launcher-header-actions{right:15px;gap:8px}
+  #home .launcher-header-actions .top-quick-actions{gap:5px}
+  #home .launcher-header-actions #player-hud{max-width:160px}
+  #home #announcement-banner{left:180px;width:clamp(230px,calc(100vw - 565px),480px)}
+}
+@media(max-width:720px){
+  #home .launcher-header-actions{top:44px;right:13px;gap:6px;max-width:calc(100vw - 78px)}
+  #home .launcher-header-actions #player-hud{max-width:120px;padding:4px}
+  #home .launcher-header-actions #player-hud .avatar-pixel{width:28px;height:28px}
+  #home .launcher-header-actions #player-hud small{display:none}
+  #home .launcher-header-actions #player-hud strong{font-size:11px;margin-top:0}
+  #home #announcement-banner{top:108px;left:15px;width:calc(100vw - 30px);min-height:64px}
+  #home .launcher-menu-toggle{left:12px;top:5px}
+}
+@media(prefers-reduced-motion:reduce){
+  #home #launcher-menu{transition:none}
+}
+
+/* Evermon 3.8.5: color and contrast from each staff announcement; transparent hamburger. */
+#home .launcher-menu-toggle,
+#home .launcher-menu-toggle:hover,
+#home .launcher-menu-toggle[aria-expanded="true"]{
+  background:transparent;box-shadow:none;border:0;
+}
+#home .launcher-menu-toggle:focus-visible{outline:2px solid #b6d3ff;outline-offset:3px}
+#home #announcement-banner{
+  border-left:4px solid var(--notice-accent,#9ebff1);
+  box-shadow:0 12px 38px #050910bd,inset 0 1px #edf4ff16;
+}
+#home #announcement-banner .announcement-kicker,
+#home #announcement-banner #announcement-banner-title{
+  color:var(--notice-accent,#9ebff1);
+}
+#announcements-list .news-card{
+  border-left:4px solid var(--notice-accent,#9ebff1);
+}
+#home .launcher-header-actions{min-width:0}
+#home .launcher-header-actions #player-hud{
+  overflow:hidden;white-space:nowrap;min-width:0;
+}
+#home .launcher-header-actions #player-hud span:nth-child(2){min-width:0}
+#home .launcher-header-actions #player-hud strong{
+  display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+@media(min-width:721px) and (max-width:1080px){
+  #home .launcher-header-actions{right:15px;gap:6px}
+  #home .launcher-header-actions .top-quick-actions{gap:4px}
+  #home .launcher-header-actions .quick-action{width:39px;height:39px}
+  #home .launcher-header-actions #player-hud{max-width:138px}
+}
+@media(max-width:500px){
+  #home .launcher-header-actions{max-width:calc(100vw - 75px)}
+  #home .launcher-header-actions .top-quick-actions{gap:3px}
+  #home .launcher-header-actions .quick-action{width:33px;height:36px}
+  #home .launcher-header-actions #player-hud{max-width:95px}
+  #home #announcement-banner{top:99px}
+}
+
+/* Official Evermon SMP flower and crescent artwork, December 2026.
+   Existing purple/cream palette and background panoramas remain unchanged. */
+#home .game-title-brand{max-width:min(580px,52vw);width:min(580px,52vw);top:clamp(60px,10.5vh,120px);text-align:left}
+#home .brand-hero-logo{width:100%;height:auto;max-height:min(56vh,470px);object-fit:contain;object-position:left center;display:block;filter:drop-shadow(0 12px 25px #06152c6b)}
+#home .game-title-brand .title-sub{margin-top:-8px;padding-left:0;text-align:center;font-size:clamp(15px,1.7vw,24px);color:#eaf0fa}
+.window-brand img{width:25px;height:25px;object-fit:cover;border-radius:4px}
+#home .announcement-glyph img{height:26px;width:26px;object-fit:contain}
+.welcome-banner .welcome-wordmark{width:min(260px,70%);height:100%}
+.welcome-banner .welcome-wordmark .welcome-brand-logo{width:100%;height:100%;max-width:none;object-fit:contain;object-position:left center;filter:drop-shadow(0 5px 9px #081528a0)}
+@media(max-width:870px){#home .game-title-brand{width:min(450px,51vw);top:clamp(65px,13vh,105px)}}
+@media(max-width:590px){#home .game-title-brand{width: min(70vw,340px);max-width:70vw;top:16vh}#home .game-title-brand .title-sub{font-size:14px;margin-top:-3px}}
+
+/* Official purple Evermon branding: clean transparent images, no old backdrop masks. */
+.brand-hero-logo,.welcome-brand-logo{visibility:visible!important}
+.window-brand img,.announcement-glyph img,.update-center-mark img{object-fit:contain!important;background:transparent!important;border-radius:0!important}

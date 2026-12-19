@@ -1,0 +1,7 @@
+{
+  "name": "Evermon",
+  "packId": "evermon",
+  "minecraft": "1.21.1",
+  "loader": "neoforge",
+  "neoforge": "latest"
+}
